@@ -109,6 +109,7 @@ const works: Work[] = [
   { src: "estilos", label: "Interiorismo", title: "Un living, seis estilos", format: "tall" },
   { src: "living", label: "Piloto", title: "Living: del vacío al hogar", format: "tall" },
   { src: "departamento", label: "Departamento piloto", title: "Del acceso al dormitorio, en un solo recorrido", format: "tall" },
+  { src: "panoramica", label: "Proyecto inmobiliario", title: "Del render al video de lanzamiento", format: "tall" },
 ];
 
 const services: {
@@ -534,7 +535,7 @@ const Proyectos = () => {
                 <motion.div
                   key={w.src}
                   {...fadeUp}
-                  className="relative overflow-hidden rounded-2xl bg-[#0d0d0d] border border-[#1a1a1a] aspect-[9/16] w-[calc(50%-6px)] md:w-[calc(20%-12.8px)]"
+                  className="relative overflow-hidden rounded-2xl bg-[#0d0d0d] border border-[#1a1a1a] aspect-[9/16] w-[calc(50%-6px)] md:w-[calc(25%-12px)]"
                 >
                   <LoopVideo name={w.src} className="absolute inset-0 w-full h-full object-cover" />
                   <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 pt-16 bg-gradient-to-b from-transparent via-black/60 to-black/90">
