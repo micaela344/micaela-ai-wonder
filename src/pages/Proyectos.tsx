@@ -504,8 +504,9 @@ const Proyectos = () => {
             <SectionLabel>Trabajos</SectionLabel>
             <SplitTitle light="Del plano al espacio habitado," bold="en movimiento." />
             <p className="mt-6 text-base md:text-lg text-muted-foreground">
-              Formato vertical para redes sociales, campañas publicitarias digitales. Formato horizontal para salas
-              de venta, páginas web y presentaciones comerciales.
+              <strong className="font-semibold text-white">Formato vertical</strong> para redes sociales, campañas
+              publicitarias digitales. <strong className="font-semibold text-white">Formato horizontal</strong> para
+              salas de venta, páginas web y presentaciones comerciales.
             </p>
           </motion.div>
           <div className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
