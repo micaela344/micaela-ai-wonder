@@ -543,8 +543,18 @@ const Proyectos = () => {
       </section>
 
       {/* Casos reales */}
+      <section className="pt-16 md:pt-28 border-t border-[#1a1a1a]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <motion.div {...fadeUp} className="max-w-3xl">
+            <SplitTitle light="Proyectos reales," bold="para clientes reales." />
+          </motion.div>
+        </div>
+      </section>
       {cases.map((c, i) => (
-        <section key={c.src} className="py-16 md:py-28 border-t border-[#1a1a1a]">
+        <section
+          key={c.src}
+          className={i === 0 ? "pt-10 md:pt-14 pb-16 md:pb-28" : "py-16 md:py-28 border-t border-[#1a1a1a]"}
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
             <motion.div {...fadeUp} className={i % 2 === 0 ? "order-2 md:order-1" : "order-2"}>
               <CaseVideo src={c.src} soundLabel={c.soundLabel} />
