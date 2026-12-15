@@ -59,6 +59,46 @@ type Work = {
   format: "wide" | "tall";
 };
 
+const cases = [
+  {
+    src: "ak-obras",
+    soundLabel: "Escuchar a Cristian",
+    label: "Caso real · AK Obras",
+    light: "La obra de hoy,",
+    bold: "la casa de mañana.",
+    text: "Nuestro cliente de AK Obras, grabó con su celular un recorrido por la casa en construcción. Mientras habla, la obra se transforma detrás de él en el proyecto terminado, fiel a sus renders.",
+    items: [
+      "Material de partida: un video con el celular y los renders",
+      "7 escenas, de la fachada a la terraza",
+      "Reel vertical de 30 segundos con su propia voz",
+    ],
+  },
+  {
+    src: "areas-comunes",
+    label: "Caso real · Iandes",
+    light: "Áreas comunes",
+    bold: "que ya se viven.",
+    text: "Para la inmobiliaria Iandes creamos un video que muestra el exterior y los espacios comunes del proyecto con personas usándolos, para que el comprador se imagine viviendo ahí.",
+    items: [
+      "Fachada, piscina, terrazas y balcones en un solo recorrido",
+      "Personas que dan vida a cada espacio",
+      "Formato vertical para redes y sala de ventas",
+    ],
+  },
+  {
+    src: "modulos",
+    label: "Caso real · Sweet Homes",
+    light: "Un mismo módulo,",
+    bold: "distintos usos.",
+    text: "Sweet Homes grabó su propio video recorriendo sus módulos. Sobre esa grabación agregamos animaciones con IA que muestran los distintos usos que pueden tener, como módulo comercial o sala de ventas.",
+    items: [
+      "Material de partida: su video grabado",
+      "Animaciones con IA sobre la grabación real",
+      "Reel vertical listo para redes",
+    ],
+  },
+];
+
 const works: Work[] = [
   { src: "obra", label: "Obra completa", title: "De la demolición a la casa habitada", format: "wide" },
   { src: "terraza", label: "Remodelación terraza 360°", title: "De vacía a lista para vivir", format: "wide" },
@@ -66,8 +106,6 @@ const works: Work[] = [
   { src: "casa-terreno", label: "Terreno a casa", title: "De la ladera vacía a la casa con jardín", format: "tall" },
   { src: "edificio", label: "Edificio", title: "Del terreno al edificio terminado", format: "tall" },
   { src: "piscina", label: "Exterior", title: "De la excavación a la piscina", format: "tall" },
-  { src: "areas-comunes", label: "Iandes", title: "Áreas comunes: fachada, piscina y terrazas, habitadas", format: "tall" },
-  { src: "modulos", label: "Sweet Homes", title: "Módulos con IA: un mismo módulo, distintos usos", format: "tall" },
   { src: "estilos", label: "Interiorismo", title: "Un living, seis estilos", format: "tall" },
   { src: "living", label: "Piloto", title: "Living: del vacío al hogar", format: "tall" },
   { src: "departamento", label: "Departamento piloto", title: "Del acceso al dormitorio, en un solo recorrido", format: "tall" },
@@ -288,7 +326,7 @@ const WhatsAppButton = ({
   </a>
 );
 
-const CaseVideo = () => {
+const CaseVideo = ({ src, soundLabel }: { src: string; soundLabel?: string }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
 
@@ -307,8 +345,8 @@ const CaseVideo = () => {
     <div className="relative mx-auto w-full max-w-[360px] aspect-[9/16] rounded-2xl overflow-hidden border border-[#1a1a1a] bg-[#0d0d0d]">
       <video
         ref={ref}
-        src={`${MEDIA}/ak-obras.mp4`}
-        poster={`${MEDIA}/ak-obras.jpg`}
+        src={`${MEDIA}/${src}.mp4`}
+        poster={`${MEDIA}/${src}.jpg`}
         autoPlay
         muted
         loop
@@ -316,6 +354,7 @@ const CaseVideo = () => {
         preload="metadata"
         className="absolute inset-0 w-full h-full object-cover"
       />
+      {soundLabel && (
       <button
         type="button"
         onClick={toggleSound}
@@ -323,8 +362,9 @@ const CaseVideo = () => {
         aria-label={muted ? "Activar sonido" : "Silenciar"}
       >
         {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-        {muted ? "Escuchar a Cristian" : "Silenciar"}
+        {muted ? soundLabel : "Silenciar"}
       </button>
+      )}
     </div>
   );
 };
@@ -502,34 +542,29 @@ const Proyectos = () => {
         </div>
       </section>
 
-      {/* Caso real */}
-      <section className="py-16 md:py-28 border-t border-[#1a1a1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <motion.div {...fadeUp} className="order-2 md:order-1">
-            <CaseVideo />
-          </motion.div>
-          <motion.div {...fadeUp} className="order-1 md:order-2">
-            <SectionLabel>Caso real · AK Obras</SectionLabel>
-            <SplitTitle light="La obra de hoy," bold="la casa de mañana." />
-            <p className="mt-6 text-base md:text-lg text-muted-foreground">
-              Nuestro cliente de AK Obras, grabó con su celular un recorrido por la casa en construcción.
-              Mientras habla, la obra se transforma detrás de él en el proyecto terminado, fiel a sus renders.
-            </p>
-            <ul className="mt-6 space-y-3">
-              {[
-                "Material de partida: un video con el celular y los renders",
-                "7 escenas, de la fachada a la terraza",
-                "Reel vertical de 30 segundos con su propia voz",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm md:text-base text-muted-foreground">
-                  <Check size={16} className="mt-1 shrink-0 text-foreground/70" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-      </section>
+      {/* Casos reales */}
+      {cases.map((c, i) => (
+        <section key={c.src} className="py-16 md:py-28 border-t border-[#1a1a1a]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+            <motion.div {...fadeUp} className={i % 2 === 0 ? "order-2 md:order-1" : "order-2"}>
+              <CaseVideo src={c.src} soundLabel={c.soundLabel} />
+            </motion.div>
+            <motion.div {...fadeUp} className={i % 2 === 0 ? "order-1 md:order-2" : "order-1"}>
+              <SectionLabel>{c.label}</SectionLabel>
+              <SplitTitle light={c.light} bold={c.bold} />
+              <p className="mt-6 text-base md:text-lg text-muted-foreground">{c.text}</p>
+              <ul className="mt-6 space-y-3">
+                {c.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm md:text-base text-muted-foreground">
+                    <Check size={16} className="mt-1 shrink-0 text-foreground/70" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </div>
+        </section>
+      ))}
 
       {/* Servicios */}
       <section id="servicios" className="py-16 md:py-28 border-t border-[#1a1a1a]">
