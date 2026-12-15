@@ -62,11 +62,15 @@ type Work = {
 const works: Work[] = [
   { src: "obra", label: "Obra completa", title: "De la demolición a la casa habitada", format: "wide" },
   { src: "terraza", label: "Remodelación terraza 360°", title: "De vacía a lista para vivir", format: "wide" },
+  { src: "casa-mar", label: "Terreno a casa", title: "Del terreno vacío a la casa frente al mar", format: "tall" },
+  { src: "casa-terreno", label: "Terreno a casa", title: "De la ladera vacía a la casa con jardín", format: "tall" },
   { src: "edificio", label: "Edificio", title: "Del terreno al edificio terminado", format: "tall" },
+  { src: "piscina", label: "Exterior", title: "De la excavación a la piscina", format: "tall" },
+  { src: "areas-comunes", label: "Iandes", title: "Áreas comunes: fachada, piscina y terrazas, habitadas", format: "tall" },
+  { src: "modulos", label: "Sweet Homes", title: "Módulos con IA: un mismo módulo, distintos usos", format: "tall" },
   { src: "estilos", label: "Interiorismo", title: "Un living, seis estilos", format: "tall" },
   { src: "living", label: "Piloto", title: "Living: del vacío al hogar", format: "tall" },
   { src: "departamento", label: "Departamento piloto", title: "Del acceso al dormitorio, en un solo recorrido", format: "tall" },
-  { src: "piscina", label: "Exterior", title: "De la excavación a la piscina", format: "tall" },
 ];
 
 const services: {
@@ -460,22 +464,40 @@ const Proyectos = () => {
             <SectionLabel>Trabajos</SectionLabel>
             <SplitTitle light="Del plano al espacio habitado," bold="en movimiento." />
           </motion.div>
-          <div className="mt-10 md:mt-14 grid grid-cols-2 md:grid-cols-10 gap-3 md:gap-4">
-            {works.map((w) => (
-              <motion.div
-                key={w.src}
-                {...fadeUp}
-                className={`relative overflow-hidden rounded-2xl bg-[#0d0d0d] border border-[#1a1a1a] ${
-                  w.format === "wide" ? "col-span-2 md:col-span-5 aspect-video" : "col-span-1 md:col-span-2 aspect-[9/16] max-md:last:col-span-2 max-md:last:mx-auto max-md:last:w-[calc(50%-6px)]"
-                }`}
-              >
-                <LoopVideo name={w.src} className="absolute inset-0 w-full h-full object-cover" />
-                <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 pt-16 bg-gradient-to-b from-transparent via-black/60 to-black/90">
-                  <p className="inline-block mb-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[10px] md:text-xs font-semibold uppercase tracking-widest text-white">{w.label}</p>
-                  <p className="text-xs md:text-sm text-white">{w.title}</p>
-                </div>
-              </motion.div>
-            ))}
+          <div className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+            {works
+              .filter((w) => w.format === "wide")
+              .map((w) => (
+                <motion.div
+                  key={w.src}
+                  {...fadeUp}
+                  className="relative overflow-hidden rounded-2xl bg-[#0d0d0d] border border-[#1a1a1a] aspect-video"
+                >
+                  <LoopVideo name={w.src} className="absolute inset-0 w-full h-full object-cover" />
+                  <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 pt-16 bg-gradient-to-b from-transparent via-black/60 to-black/90">
+                    <p className="inline-block mb-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[10px] md:text-xs font-semibold uppercase tracking-widest text-white">{w.label}</p>
+                    <p className="text-xs md:text-sm text-white">{w.title}</p>
+                  </div>
+                </motion.div>
+              ))}
+          </div>
+          {/* Verticales: filas de 5 en escritorio y 2 en móvil; la última fila queda centrada */}
+          <div className="mt-3 md:mt-4 flex flex-wrap justify-center gap-3 md:gap-4">
+            {works
+              .filter((w) => w.format === "tall")
+              .map((w) => (
+                <motion.div
+                  key={w.src}
+                  {...fadeUp}
+                  className="relative overflow-hidden rounded-2xl bg-[#0d0d0d] border border-[#1a1a1a] aspect-[9/16] w-[calc(50%-6px)] md:w-[calc(20%-12.8px)]"
+                >
+                  <LoopVideo name={w.src} className="absolute inset-0 w-full h-full object-cover" />
+                  <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 pt-16 bg-gradient-to-b from-transparent via-black/60 to-black/90">
+                    <p className="inline-block mb-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[10px] md:text-xs font-semibold uppercase tracking-widest text-white">{w.label}</p>
+                    <p className="text-xs md:text-sm text-white">{w.title}</p>
+                  </div>
+                </motion.div>
+              ))}
           </div>
         </div>
       </section>
